@@ -1,24 +1,26 @@
-# Poorna Yadav — Portfolio
+# Gogala Poorna Chandra — Portfolio
 
-A responsive, dark-themed personal portfolio built with HTML, CSS and vanilla JavaScript.
+A responsive static portfolio built with HTML, CSS and vanilla JavaScript.
 
 ## Run locally
-1. Extract the ZIP file.
-2. Open the `poorna-portfolio` folder in VS Code.
-3. Open `index.html` in a browser, or use the VS Code Live Server extension.
+Open `index.html` in a browser. For a local server, run:
 
-## Customize before publishing
-- Check the email, phone number, LinkedIn and GitHub links in `index.html`.
-- Add your own profile photo under `assets/` if desired.
-- Add public GitHub repository links to project cards once you have verified the repositories.
-- Add a PDF named `resume.pdf` to `assets/` and a download link if you want a resume button.
-- Confirm project dates and descriptions are accurate.
+```bash
+python3 -m http.server 8000
+```
 
-## Publish free with GitHub Pages
-1. Create a GitHub repository, for example `poorna-portfolio`.
-2. Upload the contents of this folder to the repository root.
-3. Open repository Settings → Pages.
-4. Choose Deploy from a branch, select `main` and `/ (root)`, then Save.
-5. GitHub Pages will provide the public website URL.
+Then visit http://localhost:8000.
 
-The portfolio uses Google Fonts; if unavailable, it falls back to system sans-serif fonts.
+## Deploy / update GitHub Pages
+1. Extract this ZIP.
+2. Open your repository: `gogala-poorna-chandra.github.io`.
+3. Upload the contents of this folder to the repository root (not the ZIP itself).
+4. Replace existing files when prompted and commit the changes.
+5. Keep GitHub Pages configured to deploy from `main` and `/ (root)`.
+
+The profile photo is in `assets/profile.webp`. Keep the `assets`, `css` and `js` folders alongside `index.html`.
+
+## Before sharing
+- Verify your email and social profile links.
+- Add your actual GitHub profile/repository links when you want to showcase source code.
+- Add a resume PDF if you want a download button.
