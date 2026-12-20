@@ -1,15 +1,14 @@
 const menuButton = document.querySelector(".menu-toggle");
 const navLinks = document.querySelector(".nav-links");
-const navItems = document.querySelectorAll(".nav-links a");
-
+function closeMenu() {
+  navLinks.classList.remove("open");
+  menuButton.setAttribute("aria-expanded", "false");
+}
 menuButton.addEventListener("click", () => {
   const open = navLinks.classList.toggle("open");
   menuButton.setAttribute("aria-expanded", String(open));
 });
-navItems.forEach(link => link.addEventListener("click", () => {
-  navLinks.classList.remove("open");
-  menuButton.setAttribute("aria-expanded", "false");
-}));
+navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
 document.querySelector("#year").textContent = new Date().getFullYear();
 
 const projectData = {
@@ -39,15 +38,25 @@ const projectData = {
     ]
   },
   recharge: {
-    kicker: "BACKEND PROJECT · JAVA / SPRING BOOT",
-    title: "Mobile Prepaid Recharge System",
-    intro: "A modular prepaid recharge application with separate user and admin modules and dedicated controllers within one application.",
+    kicker: "FULL STACK PROJECT · FEB — APR 2025",
+    title: "Mobile Prepaid Management System",
+    intro: "A React and Spring Boot application for managing prepaid plans, recharges and account history.",
     blocks: [
-      ["PROJECT OVERVIEW", "A Spring Boot application organized into distinct user-facing and admin-facing modules. The modules have their own controllers while remaining part of the same application."],
-      ["WHAT I IMPLEMENTED", ["Separated user and admin responsibilities into distinct modules", "Organized request handling through dedicated controllers", "Built backend functionality using Spring Boot", "Connected application functionality with MySQL", "Exposed REST-style backend operations"]],
-      ["APPLICATION STRUCTURE", "Client request → relevant user/admin controller → application logic → database interaction. The user and admin areas are modular parts of one application; they are not presented as independently deployed microservices."],
-      ["TECHNOLOGIES", ["Java", "Spring Boot", "REST APIs", "MySQL"]],
-      ["ENGINEERING FOCUS", "Practising modular organization, controller responsibilities, backend request handling and relational database integration."]
+      ["PROJECT OVERVIEW", "Built a full stack application with distinct user and admin modules. React provides the dashboard; Spring Boot exposes REST APIs backed by MySQL."],
+      ["WHAT I IMPLEMENTED", ["User registration and login with JWT authentication", "Role based access for admins and users", "Plan management and recharge operations", "Balance tracking and transaction history", "Reusable React components and dashboard updates"]],
+      ["TECHNOLOGIES", ["React", "Java", "Spring Boot", "REST APIs", "MySQL", "JWT"]],
+      ["ENGINEERING FOCUS", "Connected frontend state and backend APIs while keeping user and admin responsibilities organized."]
+    ]
+  },
+  vehicle: {
+    kicker: "FULL STACK PROJECT · FEB — APR 2025",
+    title: "Vehicle Service Management System",
+    intro: "A full stack application for booking vehicle services and tracking progress through a React dashboard.",
+    blocks: [
+      ["PROJECT OVERVIEW", "The application supports customer bookings and service history alongside admin workflows for approving bookings, assigning technicians and updating progress."],
+      ["FEATURES", ["User and admin modules with role based access", "Service booking and status tracking", "Invoice generation and payment tracking", "Feedback management and service history", "JWT authentication and REST API integration"]],
+      ["TECHNOLOGIES", ["React", "Java", "Spring Boot", "MySQL", "JWT", "REST APIs"]],
+      ["ENGINEERING FOCUS", "Connected the React dashboard to modular Spring Boot APIs and persistent service records."]
     ]
   },
   rag: {
@@ -76,27 +85,34 @@ const projectData = {
 };
 
 const modal = document.querySelector("#project-modal");
-const modalTitle = document.querySelector("#modal-title");
-const modalKicker = document.querySelector("#modal-kicker");
-const modalIntro = document.querySelector("#modal-intro");
-const modalContent = document.querySelector("#modal-content");
-
+let previousFocus;
 function openProject(key) {
   const project = projectData[key];
   if (!project) return;
-  modalKicker.textContent = project.kicker;
-  modalTitle.textContent = project.title;
-  modalIntro.textContent = project.intro;
-  modalContent.replaceChildren();
-  project.blocks.forEach(([heading, content]) => {
+  previousFocus = document.activeElement;
+  document.querySelector("#modal-kicker").textContent = project.kicker;
+  document.querySelector("#modal-title").textContent = project.title;
+  document.querySelector("#modal-intro").textContent = project.intro;
+  const content = document.querySelector("#modal-content");
+  content.replaceChildren();
+  project.blocks.forEach(([heading, value]) => {
     const block = document.createElement("section");
     block.className = "detail-block";
     const title = document.createElement("h3");
     title.textContent = heading;
     block.append(title);
-    if (Array.isArray(content)) {
+    if (heading === "TECHNOLOGIES") {
+      const tags = document.createElement("div");
+      tags.className = "detail-tags";
+      value.forEach(item => {
+        const tag = document.createElement("span");
+        tag.textContent = item;
+        tags.append(tag);
+      });
+      block.append(tags);
+    } else if (Array.isArray(value)) {
       const list = document.createElement("ul");
-      content.forEach(item => {
+      value.forEach(item => {
         const li = document.createElement("li");
         li.textContent = item;
         list.append(li);
@@ -104,52 +120,75 @@ function openProject(key) {
       block.append(list);
     } else {
       const p = document.createElement("p");
-      p.textContent = content;
+      p.textContent = value;
       block.append(p);
     }
-    if (heading === "TECHNOLOGIES") {
-      block.classList.add("full");
-      const tags = document.createElement("div");
-      tags.className = "detail-tags";
-      (Array.isArray(content) ? content : [content]).forEach(item => {
-        const tag = document.createElement("span");
-        tag.textContent = item;
-        tags.append(tag);
-      });
-      block.replaceChildren(title, tags);
-    }
-    modalContent.append(block);
+    content.append(block);
   });
   modal.classList.add("open");
   modal.setAttribute("aria-hidden", "false");
   document.body.style.overflow = "hidden";
-  document.querySelector(".modal-close").focus();
+  modal.querySelector(".modal-close").focus();
 }
 function closeProject() {
   modal.classList.remove("open");
   modal.setAttribute("aria-hidden", "true");
   document.body.style.overflow = "";
+  previousFocus?.focus();
 }
 document.querySelectorAll("[data-project]").forEach(card => {
   card.addEventListener("click", () => openProject(card.dataset.project));
 });
 modal.querySelectorAll("[data-close]").forEach(el => el.addEventListener("click", closeProject));
 document.addEventListener("keydown", event => {
-  if (event.key === "Escape" && modal.classList.contains("open")) closeProject();
+  if (event.key === "Escape") {
+    closeMenu();
+    if (modal.classList.contains("open")) closeProject();
+  }
+  if (event.key === "Tab" && modal.classList.contains("open")) {
+    const buttons = [...modal.querySelectorAll("button")];
+    if (event.shiftKey && document.activeElement === buttons[0]) {
+      event.preventDefault(); buttons.at(-1).focus();
+    } else if (!event.shiftKey && document.activeElement === buttons.at(-1)) {
+      event.preventDefault(); buttons[0].focus();
+    }
+  }
 });
 
-const revealTargets = document.querySelectorAll(".section-head,.about-main,.stat-card,.skill-card,.experience,.project-card,.edu-card");
-revealTargets.forEach(el => el.classList.add("reveal"));
-if ("IntersectionObserver" in window) {
-  const revealObserver = new IntersectionObserver((entries, observer) => {
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+if ("IntersectionObserver" in window && !reduced.matches) {
+  const targets = document.querySelectorAll(".section-label,.section-heading,.about-layout,.tool-card,.experience-card,.work-card,.education-card,.contact .shell");
+  targets.forEach(el => el.classList.add("reveal"));
+  const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         entry.target.classList.add("visible");
         observer.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.1 });
-  revealTargets.forEach(el => revealObserver.observe(el));
-} else {
-  revealTargets.forEach(el => el.classList.add("visible"));
+  }, { threshold: .08 });
+  document.documentElement.classList.add("motion-ready");
+  targets.forEach(el => observer.observe(el));
+}
+const progress = document.querySelector(".progress");
+let pending = false;
+function updateProgress() {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  progress.style.width = (max > 0 ? scrollY / max * 100 : 0) + "%";
+  pending = false;
+}
+addEventListener("scroll", () => {
+  if (!pending) { pending = true; requestAnimationFrame(updateProgress); }
+}, { passive: true });
+updateProgress();
+if ("IntersectionObserver" in window) {
+  const navObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      navLinks.querySelectorAll("a").forEach(a => {
+        a.classList.toggle("active", a.hash === "#" + entry.target.id);
+      });
+    });
+  }, { rootMargin: "-20% 0px -65% 0px" });
+  document.querySelectorAll("main section[id]").forEach(section => navObserver.observe(section));
 }

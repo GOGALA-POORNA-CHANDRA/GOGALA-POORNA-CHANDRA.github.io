@@ -1,26 +1,19 @@
-# Gogala Poorna Chandra — Portfolio
+# Gogala Poorna Chandra — Engineering Portfolio
 
-A responsive static portfolio built with HTML, CSS and vanilla JavaScript.
+A static portfolio built with HTML, CSS and JavaScript. The hero uses a procedural WebGL sculpture with a local SVG fallback. The site includes responsive navigation, scroll motion, project case studies and reduced motion support.
 
 ## Run locally
-Open `index.html` in a browser. For a local server, run:
 
 ```bash
 python3 -m http.server 8000
 ```
 
-Then visit http://localhost:8000.
+Open http://localhost:8000.
 
-## Deploy / update GitHub Pages
-1. Extract this ZIP.
-2. Open your repository: `gogala-poorna-chandra.github.io`.
-3. Upload the contents of this folder to the repository root (not the ZIP itself).
-4. Replace existing files when prompted and commit the changes.
-5. Keep GitHub Pages configured to deploy from `main` and `/ (root)`.
+## Publish
 
-The profile photo is in `assets/profile.webp`. Keep the `assets`, `css` and `js` folders alongside `index.html`.
+GitHub Pages can serve the repository from the `main` branch and the root directory. Changes pushed to that branch are published by the configured Pages deployment.
 
-## Before sharing
-- Verify your email and social profile links.
-- Add your actual GitHub profile/repository links when you want to showcase source code.
-- Add a resume PDF if you want a download button.
+## Content
+
+Edit the sections in `index.html` and the case study details in `js/script.js`. The portrait and fallback sculpture live in `assets/`. The WebGL sculpture is defined in `js/orbit.js`.
