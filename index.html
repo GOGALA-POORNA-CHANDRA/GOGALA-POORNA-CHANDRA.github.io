@@ -3,200 +3,157 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080d1b">
-  <meta name="description" content="Gogala Poorna Chandra, Systems Engineer at Infosys Finacle. Explore his engineering experience, full stack projects and applied AI work.">
-  <title>Gogala Poorna Chandra | Systems Engineer</title>
+  <meta name="theme-color" content="#09090b">
+  <meta name="description" content="Gogala Poorna Chandra builds Generative AI applications and Java Spring Boot backends. Explore interactive project case studies.">
+  <title>Gogala Poorna Chandra | Generative AI & Java Backend</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
-  <script src="js/script.js" defer></script>
-  <script src="js/experience.js" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/interface.css">
+  <link rel="stylesheet" href="css/motion.css">
+  <script src="js/project-data.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/playground.js" defer></script>
+  <script src="js/cases.js" defer></script>
+  <script src="js/journey.js" defer></script>
+  <script src="js/ambient.js" defer></script>
+  <script src="js/motion.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <div class="progress" aria-hidden="true"></div>
+  <canvas id="ambient" aria-hidden="true"></canvas>
+  <div class="scroll-laser" aria-hidden="true"></div>
+  <div class="cursor-dot" aria-hidden="true"></div>
   <header class="site-header">
-    <nav class="wrap nav" aria-label="Main navigation">
-      <a class="identity" href="#home" aria-label="Gogala Poorna Chandra, home">
-        <span class="monogram" aria-hidden="true">G<span>P</span></span>
-        <span class="identity-name">Gogala Poorna Chandra<small>ENGINEERING PORTFOLIO</small></span>
-      </a>
-      <button class="menu-toggle" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation"><span></span><span></span></button>
+    <nav class="container nav" aria-label="Main navigation">
+      <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">&lt;G&gt;</span><span><b class="brand-full">Gogala Poorna Chandra</b><b class="brand-short">Gogala PC</b><small>AI / BACKEND</small></span></a>
+      <button class="menu-toggle" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation">☰</button>
       <div class="nav-links" id="navigation">
-        <a href="#profile">Profile</a><a href="#career">Career</a><a href="#projects">Projects</a><a href="#credentials">Credentials</a>
-        <a class="nav-contact" href="#contact">Let's connect <span>↗</span></a>
+        <a href="#projects">Projects</a><a href="#journey">Journey</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact">Contact</a>
+        <button class="menu-command" data-command>Command palette</button>
       </div>
+      <div class="nav-tools"><button class="command-trigger" data-command aria-label="Open command palette" title="Command palette (Ctrl or Cmd K)">⌘ K</button><button class="terminal-trigger" data-terminal><span>&gt;_</span> Terminal</button></div>
     </nav>
   </header>
   <main id="main">
-    <section class="hero" id="home">
-      <div class="hero-scene" aria-hidden="true">
-        <div class="scene-art"></div>
-        <div class="scene-orbit orbit-one"></div><div class="scene-orbit orbit-two"></div>
-        <div class="scene-monogram">GPC</div>
-        <div class="scene-cross cross-one">+</div><div class="scene-cross cross-two">+</div>
-        <img class="hero-portrait" src="assets/portrait-cutout.png" alt="" fetchpriority="high">
-        <div class="scene-caption"><span>GPC / PORTRAIT</span><span>CHENNAI, IN</span></div>
+    <section class="hero container" id="home">
+      <div class="hero-copy">
+        <a class="availability" href="#contact"><i></i> Available for AI / Backend Engineering</a>
+        <p class="hero-name">GOGALA POORNA CHANDRA</p>
+        <h1>Generative <em>AI</em><br><span class="hero-times">×</span> Java Backend</h1>
+        <p class="hero-description">I build LLM powered applications, retrieval pipelines and Java Spring Boot APIs. Explore the systems I’ve built and experiment with sample workflows.</p>
+        <div class="actions"><a class="button primary" href="#projects">Explore projects <span>↘</span></a><a class="button secondary" href="#playground">Try the lab <span>↗</span></a></div>
+        <div class="hero-stack"><span>PYTHON</span><span>LANGCHAIN</span><span>OPENAI</span><span>SPRING BOOT</span></div>
       </div>
-      <div class="wrap hero-inner">
-        <div class="hero-copy">
-          <div class="eyebrow"><span class="live-dot"></span> SYSTEMS ENGINEER <i></i> CHENNAI, INDIA</div>
-          <h1>Gogala<br>Poorna <em>Chandra</em></h1>
-          <p class="hero-summary">Building software across banking systems, full stack applications and applied AI.</p>
-          <div class="hero-actions">
-            <a class="button primary" href="#projects">Explore my projects <span>↘</span></a>
-            <a class="button outline" href="resume.html">View résumé <span>↗</span></a>
-          </div>
-          <div class="role-line"><span class="role-mark">✳</span><div><small>CURRENT ROLE</small><strong>Infosys Finacle</strong></div></div>
+      <div class="playground" id="playground">
+        <div class="lab-heading"><span><i></i> INTERACTIVE LAB</span><span id="preview-count">01 / 04</span></div>
+        <div class="app-window">
+          <div class="app-chrome"><div class="window-dots"><i></i><i></i><i></i></div><span id="app-address">profile-onboarder / preview</span><span>⌘</span></div>
+          <div id="app-preview" class="app-preview"></div>
         </div>
-        <div class="hero-bottom">
-          <a href="#profile"><span class="scroll-arrow">↓</span> SCROLL TO EXPLORE</a>
-          <span class="hero-index">PORTFOLIO <b> / </b> 01</span>
+        <div class="preview-switcher" role="group" aria-label="Choose a project preview">
+          <button data-preview="profile" aria-pressed="true"><small>01</small> Matching</button>
+          <button data-preview="rag" aria-pressed="false"><small>02</small> RAG</button>
+          <button data-preview="library" aria-pressed="false"><small>03</small> Java API</button>
+          <button data-preview="grounding" aria-pressed="false"><small>04</small> Grounding</button>
         </div>
+        <p class="preview-note">Local simulations using sample data</p>
       </div>
     </section>
-
-    <section class="section paper" id="profile">
-      <div class="wrap">
-        <div class="section-index"><span>01 / PROFILE</span><i></i></div>
-        <div class="profile-layout">
-          <div class="profile-title"><h2>The person<br>behind the <em>code.</em></h2><div class="profile-location"><span>✳</span> Chennai, Tamil Nadu, India</div></div>
-          <div class="profile-text">
-            <p class="lead">I'm Gogala Poorna Chandra, a Systems Engineer working on Finacle core banking customization.</p>
-            <p>My work spans Java, application workflows and the debugging and migration of enterprise banking customizations. I also build full stack applications with React and Spring Boot, and explore how language models and computer vision can solve practical problems.</p>
-            <p>I studied Computer Science and Engineering at Annamacharya Institute of Technology & Sciences, Tirupati. My projects grew from Python and computer vision experiments into secure web applications and AI recruitment workflows.</p>
-            <a class="inline-link" href="https://www.linkedin.com/in/gogala-poorna-chandra-11b9a5228" target="_blank" rel="noreferrer">View my LinkedIn profile <span>↗</span></a>
-          </div>
-        </div>
-        <div class="profile-facts">
-          <div><strong>8.77 <small>/ 10</small></strong><span>B.Tech CGPA</span></div>
-          <div><strong>2021–25</strong><span>Computer Science & Engineering</span></div>
-          <div><strong>Java · AI</strong><span>Engineering focus</span></div>
-        </div>
-        <div class="focus-panel">
-          <div class="focus-heading"><span>ENGINEERING TOOLKIT</span><h3>What I work with</h3></div>
-          <div class="focus-tabs" role="tablist" aria-label="Engineering toolkit">
-            <button id="tab-backend" role="tab" aria-selected="true" aria-controls="focus-backend" tabindex="0">01 / Backend</button>
-            <button id="tab-ai" role="tab" aria-selected="false" aria-controls="focus-ai" tabindex="-1">02 / Applied AI</button>
-            <button id="tab-fullstack" role="tab" aria-selected="false" aria-controls="focus-fullstack" tabindex="-1">03 / Full stack</button>
-          </div>
-          <div class="focus-content">
-            <div id="focus-backend" role="tabpanel" aria-labelledby="tab-backend" tabindex="0"><h4>Java & banking systems</h4><p>Finacle customization, configuration and migration work alongside Java services, REST APIs and relational persistence.</p><div class="tags"><span>Java</span><span>Spring Boot</span><span>JPA / Hibernate</span><span>SQL</span><span>Finacle FNSP</span></div></div>
-            <div id="focus-ai" role="tabpanel" aria-labelledby="tab-ai" tabindex="0" hidden><h4>Language models & vision</h4><p>Recruitment workflows with structured LLM outputs, retrieval using embeddings, and live camera analysis with convolutional neural networks.</p><div class="tags"><span>Python</span><span>OpenAI API</span><span>LangChain</span><span>ChromaDB</span><span>TensorFlow</span><span>OpenCV</span></div></div>
-            <div id="focus-fullstack" role="tabpanel" aria-labelledby="tab-fullstack" tabindex="0" hidden><h4>Connected web applications</h4><p>React dashboards connected to Spring Boot APIs, with role based access, JWT authentication and MySQL storage.</p><div class="tags"><span>React</span><span>Spring Boot</span><span>JWT</span><span>MySQL</span><span>Git</span></div></div>
-          </div>
-        </div>
+    <section class="section container" id="projects">
+      <div class="section-heading"><div class="section-kicker">// 01 PROJECTS</div><h2>Project <em>workspace.</em></h2><p>Explore the architecture, engineering decisions and code behind each build.</p></div>
+      <div class="filters" role="group" aria-label="Filter projects">
+        <button class="filter active" data-filter="all" aria-pressed="true">All</button>
+        <button class="filter" data-filter="genai" aria-pressed="false">Generative AI</button>
+        <button class="filter" data-filter="java" aria-pressed="false">Java / Spring</button>
+        <button class="filter" data-filter="ml" aria-pressed="false">Computer vision</button>
       </div>
-    </section>
-
-    <section class="section ink" id="career">
-      <div class="wrap">
-        <div class="section-index"><span>02 / CAREER</span><i></i></div>
-        <div class="section-heading"><h2>Experience in <em>practice.</em></h2><p>From full stack development to enterprise banking systems.</p></div>
-        <div class="timeline">
-          <article class="timeline-item">
-            <div class="timeline-date"><span class="timeline-dot"></span><strong>NOV 2025</strong><small>Present</small></div>
-            <div class="timeline-content"><div class="timeline-label">CURRENT ROLE</div><h3>Systems Engineer</h3><p class="organization">EdgeVerve Systems Limited · Infosys Finacle</p>
-              <p>Working on Finacle FNSP customization for core banking workflows in Chennai.</p>
-              <ul><li>Customize menus, field configurations, mappings and application workflows.</li><li>Support Finacle 10x to 11x migration and porting using ABCD tooling.</li><li>Investigate script and configuration issues through logs and validate fixes using Git, GitHub Actions and Linux.</li></ul>
-              <div class="tags"><span>Finacle FNSP</span><span>Java</span><span>JavaScript</span><span>SQL</span><span>Linux</span></div>
-            </div>
-          </article>
-          <article class="timeline-item">
-            <div class="timeline-date"><span class="timeline-dot"></span><strong>NOV 2024</strong><small>May 2025</small></div>
-            <div class="timeline-content"><div class="timeline-label">INTERNSHIP</div><h3>Full Stack Web Development Intern</h3><p class="organization">Slash Mark IT Solutions</p>
-              <p>Started my professional journey with a full stack web development internship, building on my computer science studies and application projects.</p>
-              <div class="tags"><span>Web development</span><span>Full stack</span></div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section paper" id="projects">
-      <div class="wrap">
-        <div class="section-index"><span>03 / PROJECTS</span><i></i></div>
-        <div class="section-heading"><h2>Selected <em>work.</em></h2><p>Explore the problem, implementation and tools behind each build.</p></div>
-        <div class="filters" role="group" aria-label="Filter projects">
-          <button class="filter active" data-filter="all" aria-pressed="true">All projects</button>
-          <button class="filter" data-filter="ai" aria-pressed="false">AI & ML</button>
-          <button class="filter" data-filter="fullstack" aria-pressed="false">Full stack</button>
-          <button class="filter" data-filter="backend" aria-pressed="false">Backend</button>
-        </div>
-        <div class="project-grid">
-          <button class="project featured" data-project="profile" data-category="ai">
+      <div class="project-grid">
+<button class="project featured" data-project="profile" data-category="genai">
             <div class="project-visual"><img src="assets/project-profile.svg" alt="" loading="lazy"></div>
             <div class="project-copy"><div class="project-meta">01 / FREELANCE · APPLIED AI <span>↗</span></div><h3>ProfileOnBoarder</h3><p>LLM powered recruitment workflows for resume extraction, job matching, skill gaps and interview evaluation.</p><div class="tags"><span>Python</span><span>Django</span><span>OpenAI API</span></div><span class="case-link">Explore case study ↗</span></div>
           </button>
-          <button class="project" data-project="recharge" data-category="fullstack">
-            <div class="project-visual"><img src="assets/project-recharge.svg" alt="" loading="lazy"></div>
-            <div class="project-copy"><div class="project-meta">02 / FULL STACK · FEB–APR 2025 <span>↗</span></div><h3>Mobile Prepaid Management</h3><p>React dashboards and Spring Boot APIs for recharge plans, balances and transaction history.</p><div class="tags"><span>React</span><span>Spring Boot</span><span>JWT</span></div></div>
-          </button>
-          <button class="project" data-project="vehicle" data-category="fullstack">
-            <div class="project-visual"><img src="assets/project-vehicle.svg" alt="" loading="lazy"></div>
-            <div class="project-copy"><div class="project-meta">03 / FULL STACK · FEB–APR 2025 <span>↗</span></div><h3>Vehicle Service Management</h3><p>Service bookings, technician assignment, invoices and live status updates through role based dashboards.</p><div class="tags"><span>React</span><span>Spring Boot</span><span>MySQL</span></div></div>
-          </button>
-          <button class="project" data-project="library" data-category="backend">
-            <div class="project-visual"><img src="assets/project-library.svg" alt="" loading="lazy"></div>
-            <div class="project-copy"><div class="project-meta">04 / JAVA BACKEND <span>↗</span></div><h3>Library Management System</h3><p>Layered REST APIs with persistence, JWT authentication and request validation.</p><div class="tags"><span>Java</span><span>JPA</span><span>MySQL</span></div></div>
-          </button>
-          <button class="project" data-project="rag" data-category="ai">
+<button class="project" data-project="rag" data-category="genai">
             <div class="project-visual"><img src="assets/project-rag.svg" alt="" loading="lazy"></div>
-            <div class="project-copy"><div class="project-meta">05 / GENERATIVE AI <span>↗</span></div><h3>RAG Resume Extraction</h3><p>Document chunking, embeddings and semantic retrieval to provide context to a language model.</p><div class="tags"><span>LangChain</span><span>ChromaDB</span><span>Python</span></div></div>
+            <div class="project-copy"><div class="project-meta">02 / GENERATIVE AI <span>↗</span></div><h3>RAG Resume Extraction</h3><p>Document chunking, embeddings and semantic retrieval to provide context to a language model.</p><div class="tags"><span>LangChain</span><span>ChromaDB</span><span>Python</span></div></div>
           </button>
-          <button class="project" data-project="grounding" data-category="ai">
+<button class="project" data-project="grounding" data-category="genai">
             <div class="project-visual"><img src="assets/project-grounding.svg" alt="" loading="lazy"></div>
-            <div class="project-copy"><div class="project-meta">06 / AI EVALUATION · OPEN SOURCE <span>↗</span></div><h3>Grounded or Not</h3><p>A Python checker that compares claims in AI answers against a reference policy and reports which claims it can support.</p><div class="tags"><span>Python</span><span>Grounding</span><span>Unit tests</span></div></div>
+            <div class="project-copy"><div class="project-meta">03 / AI EVALUATION · OPEN SOURCE <span>↗</span></div><h3>Grounded or Not</h3><p>A Python checker that compares claims in AI answers against a reference policy and reports which claims it can support.</p><div class="tags"><span>Python</span><span>Grounding</span><span>Unit tests</span></div></div>
           </button>
-          <button class="project" data-project="vision" data-category="ai">
+<button class="project" data-project="library" data-category="java">
+            <div class="project-visual"><img src="assets/project-library.svg" alt="" loading="lazy"></div>
+            <div class="project-copy"><div class="project-meta">04 / JAVA BACKEND <span>↗</span></div><h3>Library Management System</h3><p>Spring Boot REST CRUD APIs with JPA, Hibernate, MySQL, validation and exception handling.</p><div class="tags"><span>Java</span><span>Spring Boot</span><span>MySQL</span></div></div>
+          </button>
+<button class="project" data-project="recharge" data-category="java">
+            <div class="project-visual"><img src="assets/project-recharge.svg" alt="" loading="lazy"></div>
+            <div class="project-copy"><div class="project-meta">05 / FULL STACK · FEB–APR 2025 <span>↗</span></div><h3>Mobile Prepaid Management</h3><p>React dashboards and Spring Boot APIs for recharge plans, balances and transaction history.</p><div class="tags"><span>React</span><span>Spring Boot</span><span>JWT</span></div></div>
+          </button>
+<button class="project" data-project="vehicle" data-category="java">
+            <div class="project-visual"><img src="assets/project-vehicle.svg" alt="" loading="lazy"></div>
+            <div class="project-copy"><div class="project-meta">06 / FULL STACK · FEB–APR 2025 <span>↗</span></div><h3>Vehicle Service Management</h3><p>Service bookings, technician assignment, invoices and live status updates through role based dashboards.</p><div class="tags"><span>React</span><span>Spring Boot</span><span>MySQL</span></div></div>
+          </button>
+<button class="project" data-project="vision" data-category="ml">
             <div class="project-visual"><img src="assets/project-vision.svg" alt="" loading="lazy"></div>
             <div class="project-copy"><div class="project-meta">07 / COMPUTER VISION · NOV 2024–APR 2025 <span>↗</span></div><h3>Multimodal Facial Analysis</h3><p>Live camera input with CNN models for exploring emotion, age and gender classification.</p><div class="tags"><span>TensorFlow</span><span>Keras</span><span>OpenCV</span></div></div>
           </button>
-        </div>
-      </div>
-    </section>
 
-    <section class="section ink" id="credentials">
-      <div class="wrap">
-        <div class="section-index"><span>04 / CREDENTIALS</span><i></i></div>
-        <div class="section-heading"><h2>Education & <em>learning.</em></h2></div>
-        <div class="education-layout">
-          <article class="degree"><div class="timeline-label">DEGREE · 2021–2025</div><h3>Bachelor of Technology</h3><p>Computer Science & Engineering</p><p>Annamacharya Institute of Technology & Sciences, Tirupati</p><strong>8.77 <small>/ 10 CGPA</small></strong></article>
-          <div class="credentials-list">
-            <div class="timeline-label">CERTIFICATIONS</div>
-            <details open><summary><span>Claude Certified Developer Foundations</span><small>Anthropic · 2026</small></summary><p>Issued September 2026, expires September 2027.</p></details>
-            <details><summary><span>GitHub Agentic AI Developer</span><small>Microsoft · 2026</small></summary><p>Developer credential focused on agentic AI with GitHub tools.</p></details>
-            <details><summary><span>Introduction to Java as a Second Language</span><small>LearnQuest · 2025</small></summary><p>Issued October 2025.</p></details>
-            <details><summary><span>The Java Language</span><small>LearnQuest · 2025</small></summary><p>Issued October 2025.</p></details>
-            <details><summary><span>Writing Java Application Code</span><small>LearnQuest · 2025</small></summary><p>Issued October 2025.</p></details>
-            <details><summary><span>Data Analytics Using Python</span><small>NPTEL · 2024</small></summary><p>Issued May 2024.</p></details>
-            <details><summary><span>Google Cybersecurity Specialization</span><small>Google · 2024</small></summary><p>Issued March 2024.</p></details>
-            <details><summary><span>The Joy of Computing Using Python</span><small>NPTEL · 2023</small></summary><p>Issued November 2023.</p></details>
-          </div>
-        </div>
-        <p class="learning-note">Additional learning includes Google Cloud computing foundations skill and completion badges.</p>
-        <div class="languages"><span>LANGUAGES</span><p>Telugu <small>Native</small></p><p>Tamil <small>Native</small></p><p>English <small>Professional</small></p><p>Hindi <small>Limited working</small></p></div>
       </div>
     </section>
-
-    <section class="contact" id="contact">
-      <div class="wrap contact-inner">
-        <div class="section-index"><span>05 / CONTACT</span><i></i></div>
-        <h2>Let's build <em>something.</em></h2>
-        <p>Connect with me about backend engineering, full stack development or applied AI.</p>
-        <div class="hero-actions">
-          <a class="button primary" href="mailto:poornayadav976@gmail.com">Email me <span>↗</span></a>
-          <a class="button outline" href="https://github.com/GOGALA-POORNA-CHANDRA" target="_blank" rel="noreferrer">GitHub <span>↗</span></a>
-          <a class="button outline" href="https://www.linkedin.com/in/gogala-poorna-chandra-11b9a5228" target="_blank" rel="noreferrer">LinkedIn <span>↗</span></a>
+    <section class="journey" id="journey">
+      <div class="journey-sticky">
+        <div class="container journey-head"><div class="section-kicker">// 02 JOURNEY</div><h2>Experience <em>explorer.</em></h2><p>Open an entry for modules, takeaways and related projects.</p></div>
+        <div class="journey-viewport"><div class="journey-track">
+          <article class="journey-card"><div class="journey-date">NOV 2025 — PRESENT</div><h3>Systems Engineer</h3><p class="org">EdgeVerve Systems · Infosys Finacle</p><p>Finacle Core customization, application logic and enterprise workflow migration.</p>
+            <details><summary>Explore role <span>+</span></summary><div><h4>Core modules</h4><p>FNSP menus, field mapping, Java components, scripting and ABCD migration across Finacle 10x and 11x.</p><h4>Key takeaways</h4><p>Trace execution through scripts and logs, validate changes with functional testing and use SQL and CI/CD workflows.</p><div class="skill-links"><button data-skill="Java">Java</button><button data-skill="SQL">SQL</button><button data-skill="Git">Git</button></div></div></details>
+          </article>
+          <article class="journey-card"><div class="journey-date">NOV 2024 — MAY 2025</div><h3>Full Stack Intern</h3><p class="org">Slash Mark IT Solutions</p><p>Web development internship during the transition from academic projects to application development.</p>
+            <details><summary>Explore entry <span>+</span></summary><div><h4>Focus</h4><p>Full stack web development and connecting application interfaces with backend workflows.</p><h4>Related practice</h4><p>React dashboards, Spring Boot REST APIs and MySQL in the prepaid and vehicle projects.</p><div class="skill-links"><button data-skill="React">React</button><button data-skill="Spring Boot">Spring Boot</button></div></div></details>
+          </article>
+          <article class="journey-card"><div class="journey-date">2021 — 2025</div><h3>B.Tech, CSE</h3><p class="org">Annamacharya Institute of Technology & Sciences</p><p>Computer Science and Engineering in Tirupati. CGPA 8.77 / 10.</p>
+            <details><summary>Explore education <span>+</span></summary><div><h4>Learning</h4><p>Programming, databases, machine learning and application development.</p><h4>Certifications</h4><p>Claude Certified Developer Foundations and GitHub Certified Agentic AI Developer, 2026.</p><div class="skill-links"><button data-skill="Python">Python</button><button data-skill="TensorFlow">TensorFlow</button><button data-skill="Keras">Keras</button><button data-skill="Generative AI">Generative AI</button></div></div></details>
+          </article>
+        </div></div>
+        <div class="container journey-foot"><span>SCROLL TO EXPLORE</span><div class="journey-meter"><i></i></div><span id="journey-count">01 / 03</span></div>
+      </div>
+    </section>
+    <section class="section container" id="skills">
+      <div class="section-heading"><div class="section-kicker">// 03 TOOLKIT</div><h2>Technical <em>stack.</em></h2><p>Select a skill to highlight related projects in the workspace.</p></div>
+      <div class="skills-grid">
+        <article class="skill-card"><span class="skill-index">01 / PRIMARY</span><h3>Generative AI</h3><div class="skill-links"><button data-skill="OpenAI API">OpenAI API</button><button data-skill="LangChain">LangChain</button><button data-skill="RAG">RAG</button><button data-skill="ChromaDB">ChromaDB</button><button data-skill="Embeddings">Embeddings</button><button data-skill="Prompt engineering">Prompt engineering</button></div></article>
+        <article class="skill-card"><span class="skill-index">02 / BACKEND</span><h3>Java & Spring</h3><div class="skill-links"><button data-skill="Java">Java</button><button data-skill="Spring Boot">Spring Boot</button><button data-skill="JPA">Spring Data JPA</button><button data-skill="Hibernate">Hibernate</button><button data-skill="REST">REST APIs</button><button data-skill="MySQL">MySQL</button></div></article>
+        <article class="skill-card"><span class="skill-index">03 / SUPPORT</span><h3>Tools & ML</h3><div class="skill-links"><button data-skill="Python">Python</button><button data-skill="TensorFlow">TensorFlow</button><button data-skill="Keras">Keras</button><button data-skill="OpenCV">OpenCV</button><button data-skill="React">React</button><button data-skill="Docker">Docker</button><button data-skill="Git">Git</button></div></article>
+      </div>
+    </section>
+    <section class="section container" id="about">
+      <div class="about-card">
+        <div class="about-image"><img src="assets/profile.webp" alt="Gogala Poorna Chandra" loading="lazy"></div>
+        <div class="about-content"><div class="section-kicker">// ABOUT THE BUILDER</div><h2>Gogala <em>Poorna Chandra.</em></h2>
+          <p>I’m a Systems Engineer at EdgeVerve Systems, working on Finacle Core applications. My focus is Generative AI, from structured LLM outputs and candidate matching to retrieval with LangChain and ChromaDB.</p>
+          <p>I also build Java Spring Boot REST APIs with layered architecture, JPA and relational databases.</p>
+          <div class="actions"><a class="button secondary" href="resume.html">View résumé ↗</a><a class="button secondary" href="https://www.linkedin.com/in/gogala-poorna-chandra-11b9a5228" target="_blank" rel="noreferrer">LinkedIn ↗</a></div>
         </div>
       </div>
     </section>
+    <section class="contact" id="contact"><div class="container">
+      <div class="section-kicker">// 04 CONTACT</div><h2>Let’s <em>connect.</em></h2>
+      <p>For Generative AI and Java backend opportunities.</p>
+      <div class="actions"><a class="button primary" href="mailto:poornayadav976@gmail.com">Email me ↗</a><a class="button secondary" href="https://github.com/GOGALA-POORNA-CHANDRA" target="_blank" rel="noreferrer">GitHub ↗</a><a class="button secondary" href="https://www.linkedin.com/in/gogala-poorna-chandra-11b9a5228" target="_blank" rel="noreferrer">LinkedIn ↗</a><a class="button secondary" href="resume.html">Résumé ↗</a></div>
+    </div></section>
   </main>
-  <footer class="footer"><div class="wrap"><span>© <b id="year"></b> GOGALA POORNA CHANDRA</span><a href="#home">BACK TO TOP ↑</a></div></footer>
-  <div class="modal" id="project-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-backdrop" data-close></div>
-    <article class="modal-panel"><button class="modal-close" aria-label="Close project details" data-close>×</button><div class="modal-kicker" id="modal-kicker"></div><h2 id="modal-title"></h2><p id="modal-intro"></p><div id="modal-content"></div><button class="button outline" data-close>Close case study ×</button></article>
-  </div>
+  <footer class="footer container"><span>© <b id="year"></b> GOGALA POORNA CHANDRA</span><a href="#home">BACK TO TOP ↑</a></footer>
+  <dialog id="case-dialog" class="case-dialog" aria-labelledby="case-title"></dialog>
+  <dialog id="command-dialog" class="command-dialog" aria-labelledby="command-title">
+    <div class="command-head"><strong id="command-title">Command palette</strong><button data-close-command aria-label="Close command palette">×</button></div>
+    <input id="command-input" autocomplete="off" spellcheck="false" placeholder="Search commands or type whoami">
+    <div id="command-list"></div><p class="command-help">↑ ↓ navigate · Enter select · Esc close</p>
+  </dialog>
+  <aside id="terminal-panel" class="terminal-panel" hidden aria-label="Interactive terminal">
+    <div class="terminal-head"><strong>&gt;_ Portfolio terminal</strong><button data-close-terminal aria-label="Close terminal">×</button></div>
+    <div id="terminal-output" class="terminal-output" role="log" aria-live="polite"><p>Portfolio terminal ready. Type help to list commands.</p></div>
+    <form id="terminal-form"><label for="terminal-input">guest@portfolio:~$</label><input id="terminal-input" autocomplete="off" spellcheck="false"></form>
+  </aside>
+  <div id="ripple-layer" aria-hidden="true"></div>
 </body>
 </html>

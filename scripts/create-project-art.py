@@ -103,3 +103,17 @@ def vision():
 
 for name, render in [("profile",profile),("recharge",recharge),("vehicle",vehicle),("library",library),("rag",rag),("grounding",grounding),("vision",vision)]:
     (ASSETS / f"project-{name}.svg").write_text(render(), encoding="utf-8")
+
+# Map the blue illustration palette into the cyan and emerald interface palette.
+import colorsys
+import re
+for path in ASSETS.glob("project-*.svg"):
+    def recolor(match):
+        color = match.group(0)
+        r,g,b = (int(color[i:i+2],16)/255 for i in (1,3,5))
+        h,s,v = colorsys.rgb_to_hsv(r,g,b)
+        if .53 < h < .76 and s > .10:
+            r,g,b = colorsys.hsv_to_rgb(.49 if "vision" not in path.name else .45,s,v)
+            return "#" + "".join(f"{round(c*255):02x}" for c in (r,g,b))
+        return color
+    path.write_text(re.sub(r"#[0-9a-fA-F]{6}(?![0-9a-fA-F])",recolor,path.read_text()),encoding="utf-8")
