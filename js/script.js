@@ -22,7 +22,7 @@ const projectData = {
       ["LLM INTEGRATION", ["Prompt-driven requests using the OpenAI API", "Structured JSON-style outputs for application workflows", "Database-stored prompts and response parsing", "Retry handling for model/API response failures", "API call logging with token and cost information"]],
       ["ENGINEERING FLOW", "Input document or user request → prompt construction → LLM API call → structured response parsing → application workflow / persistence. The exact flow varies by feature."],
       ["TECHNOLOGIES", ["Python", "Django", "OpenAI API", "Prompt engineering", "JSON response handling", "Relational database"]],
-      ["MY CONTRIBUTION", "Implemented application-facing AI workflows and integrated LLM responses into recruitment features. This is a freelance project; the details shown describe the feature scope worked on, not a claim of independently operating a large-scale production AI platform."]
+      ["MY CONTRIBUTION", "Implemented application-facing AI workflows and integrated LLM responses into recruitment features. The freelance work connected structured model responses to candidate and hiring workflows."]
     ]
   },
   library: {
@@ -71,15 +71,27 @@ const projectData = {
       ["SCOPE", "This is presented as a hands-on implementation/learning build, not as a formally deployed production product."]
     ]
   },
+  grounding: {
+    kicker: "OPEN SOURCE · PYTHON",
+    title: "Grounded or Not",
+    intro: "A Python tool that checks individual claims in an AI answer against a reference policy.",
+    blocks: [
+      ["HOW IT WORKS", "The checker splits an answer into claims, normalizes text and compares each claim with sentences in the reference policy."],
+      ["VERDICTS", ["Supported when a claim matches the policy", "Not found when the checker cannot find a matching sentence", "Mixed answers receive a result for each claim"]],
+      ["DESIGN", "The project separates text normalization, claim checking and answer checking into small functions. Its tests cover supported, unsupported and mixed answers."],
+      ["LIMITATION", "The current checker uses text matching. Paraphrases and contradictions need more advanced handling."],
+      ["TECHNOLOGIES", ["Python", "unittest", "Text processing"]]
+    ]
+  },
   vision: {
-    kicker: "ACADEMIC PROJECT · COMPUTER VISION",
-    title: "Facial Emotion & Age-Gender Classification",
+    kicker: "COMPUTER VISION · NOV 2024 — APR 2025",
+    title: "Multimodal Facial Analysis",
     intro: "A computer vision project exploring facial-expression recognition and age-gender classification using deep-learning tools.",
     blocks: [
       ["PROJECT OVERVIEW", "Worked with the FER2013 facial expression dataset and computer-vision tooling to explore facial emotion recognition alongside age-gender classification."],
       ["WHAT I WORKED ON", ["Image and dataset preprocessing", "Facial image handling with OpenCV", "Deep-learning model workflow using TensorFlow and Keras", "Model training and evaluation activities", "Exploration of emotion and age-gender classification outputs"]],
       ["TECHNOLOGIES", ["Python", "FER2013", "TensorFlow", "Keras", "OpenCV", "NumPy", "Pandas"]],
-      ["LEARNING OUTCOME", "Built familiarity with image-based data preparation, deep-learning workflows and the practical steps involved in training and evaluating computer-vision models."]
+      ["LEARNING OUTCOME", "Integrated live OpenCV frames with CNN predictions and on-screen bounding boxes. Used Pandas and NumPy for dataset preparation and explored augmentation across lighting and facial angles."]
     ]
   }
 };
@@ -90,11 +102,26 @@ function openProject(key) {
   const project = projectData[key];
   if (!project) return;
   previousFocus = document.activeElement;
+  const sources = {
+    recharge: "Mobile_Prepaid_Recharge",
+    vehicle: "Vehicle_Service_Management",
+    vision: "Emotion_Age_Gender_prediction",
+    grounding: "grounded-or-not"
+  };
   document.querySelector("#modal-kicker").textContent = project.kicker;
   document.querySelector("#modal-title").textContent = project.title;
   document.querySelector("#modal-intro").textContent = project.intro;
   const content = document.querySelector("#modal-content");
   content.replaceChildren();
+  if (sources[key]) {
+    const link = document.createElement("a");
+    link.className = "source-link";
+    link.href = "https://github.com/GOGALA-POORNA-CHANDRA/" + sources[key];
+    link.target = "_blank";
+    link.rel = "noreferrer";
+    link.textContent = "View source on GitHub ↗";
+    content.append(link);
+  }
   project.blocks.forEach(([heading, value]) => {
     const block = document.createElement("section");
     block.className = "detail-block";
@@ -125,6 +152,8 @@ function openProject(key) {
     }
     content.append(block);
   });
+  modal.querySelector(".modal-panel").scrollTop = 0;
+  document.querySelectorAll("body > header, body > main, body > footer").forEach(element => { element.inert = true; });
   modal.classList.add("open");
   modal.setAttribute("aria-hidden", "false");
   document.body.style.overflow = "hidden";
@@ -134,6 +163,7 @@ function closeProject() {
   modal.classList.remove("open");
   modal.setAttribute("aria-hidden", "true");
   document.body.style.overflow = "";
+  document.querySelectorAll("body > header, body > main, body > footer").forEach(element => { element.inert = false; });
   previousFocus?.focus();
 }
 document.querySelectorAll("[data-project]").forEach(card => {
@@ -146,30 +176,15 @@ document.addEventListener("keydown", event => {
     if (modal.classList.contains("open")) closeProject();
   }
   if (event.key === "Tab" && modal.classList.contains("open")) {
-    const buttons = [...modal.querySelectorAll("button")];
-    if (event.shiftKey && document.activeElement === buttons[0]) {
-      event.preventDefault(); buttons.at(-1).focus();
-    } else if (!event.shiftKey && document.activeElement === buttons.at(-1)) {
-      event.preventDefault(); buttons[0].focus();
+    const controls = [...modal.querySelectorAll("button, a[href]")];
+    if (event.shiftKey && document.activeElement === controls[0]) {
+      event.preventDefault(); controls.at(-1).focus();
+    } else if (!event.shiftKey && document.activeElement === controls.at(-1)) {
+      event.preventDefault(); controls[0].focus();
     }
   }
 });
 
-const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-if ("IntersectionObserver" in window && !reduced.matches) {
-  const targets = document.querySelectorAll(".section-label,.section-heading,.about-layout,.tool-card,.experience-card,.work-card,.education-card,.contact .shell");
-  targets.forEach(el => el.classList.add("reveal"));
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("visible");
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: .08 });
-  document.documentElement.classList.add("motion-ready");
-  targets.forEach(el => observer.observe(el));
-}
 const progress = document.querySelector(".progress");
 let pending = false;
 function updateProgress() {
@@ -185,8 +200,11 @@ if ("IntersectionObserver" in window) {
   const navObserver = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (!entry.isIntersecting) return;
-      navLinks.querySelectorAll("a").forEach(a => {
-        a.classList.toggle("active", a.hash === "#" + entry.target.id);
+      navLinks.querySelectorAll("a").forEach(link => {
+        const active = link.hash === "#" + entry.target.id;
+        link.classList.toggle("active", active);
+        if (active) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
       });
     });
   }, { rootMargin: "-20% 0px -65% 0px" });
