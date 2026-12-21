@@ -5,7 +5,7 @@
     vehicle: "Vehicle_Service_Management", vision: "Emotion_Age_Gender_prediction"
   };
   const tabs = ["Overview","Architecture","Challenges","Code & demo"];
-  let current, active = 0, selectedNode = 0, returnFocus, runs = 0;
+  let current, active = 0, selectedNode = 0, returnFocus, runs = 0, disposeStory;
   const esc = text => String(text).replace(/[&<>"']/g,c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const artwork = key => "assets/project-" + key + ".svg";
   function highlight(code) {
@@ -26,21 +26,25 @@
   function open(key) {
     if (!projectData[key]) return;
     if (!dialog.open) returnFocus = document.activeElement;
+    disposeStory?.();
     current = key; active = 0; selectedNode = 0; runs = 0;
     const project = projectData[key];
     dialog.innerHTML = `
-      <div class="case-top"><div class="container case-top-inner"><span class="case-kicker">&lt; GPC / CASE STUDY &gt;</span><button class="case-close" data-case-close>Close <span>×</span></button></div></div>
+      <div class="case-top"><div class="container case-top-inner"><span class="case-kicker">&lt; GPC / PROJECT EXPERIENCE &gt;</span><div class="case-top-actions"><button class="case-next" data-next-project>Next project →</button><button class="case-close" data-case-close>Close <span>×</span></button></div></div></div>
       <div class="container case-body">
-        <div class="case-title-wrap"><div class="case-title-copy"><div class="case-kicker">${esc(project.category)}</div><h2 id="case-title">${esc(project.title)}</h2>
+        <div class="case-title-wrap"><div class="case-title-copy"><div class="case-kicker">${esc(project.category)} · PROJECT ${String(Object.keys(projectData).indexOf(key)+1).padStart(2,"0")} / ${String(Object.keys(projectData).length).padStart(2,"0")}</div><h2 id="case-title">${esc(project.title)}</h2>
         <p class="case-intro">${esc(project.intro)}</p></div>
         <div class="case-title-art" aria-hidden="true"><img src="${artwork(key)}" alt=""></div></div>
+        <section class="story-tour" aria-label="Project system tour"></section>
+        <section class="case-notebook"><div class="case-kicker">ENGINEERING NOTEBOOK</div><h3>Inside the build.</h3>
         <div class="case-tabs" role="tablist" aria-label="Case study sections">${tabs.map((tab,i) => `<button id="case-tab-${i}" role="tab" aria-controls="case-panel" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-case-tab="${i}"><span>0${i+1}</span> ${tab}</button>`).join("")}</div>
-        <div id="case-panel" class="case-panel" role="tabpanel" aria-labelledby="case-tab-0" tabindex="0"></div>
+        <div id="case-panel" class="case-panel" role="tabpanel" aria-labelledby="case-tab-0" tabindex="0"></div></section>
       </div>`;
     if (!dialog.open) dialog.showModal();
     dialog.scrollTop = 0;
     document.body.classList.add("dialog-open");
     render();
+    disposeStory = window.PortfolioStory.mount(dialog.querySelector(".story-tour"),key,dialog);
     dialog.querySelector("[data-case-close]").focus();
     const url = new URL(location.href);
     url.searchParams.set("project",key);
@@ -48,6 +52,7 @@
   }
   function close() { if (dialog.open) dialog.close(); }
   dialog.addEventListener("close", () => {
+    disposeStory?.(); disposeStory = null;
     document.body.classList.remove("dialog-open");
     const url = new URL(location.href);
     url.searchParams.delete("project");
@@ -110,6 +115,11 @@
     if (count) count.textContent = String(runs);
   });
   dialog.addEventListener("click", async event => {
+    if (event.target.closest("[data-next-project]")) {
+      const keys = Object.keys(projectData);
+      open(keys[(keys.indexOf(current)+1)%keys.length]);
+      return;
+    }
     const closeButton = event.target.closest("[data-case-close]");
     if (closeButton) { close(); return; }
     const tab = event.target.closest("[data-case-tab]");

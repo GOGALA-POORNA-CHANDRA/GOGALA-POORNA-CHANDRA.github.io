@@ -12,12 +12,16 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/interface.css">
   <link rel="stylesheet" href="css/motion.css">
+  <link rel="stylesheet" href="css/story.css">
   <script src="js/project-data.js" defer></script>
   <script src="js/app.js" defer></script>
   <script src="js/playground.js" defer></script>
+  <script src="js/story-data.js" defer></script>
+  <script src="js/story.js" defer></script>
   <script src="js/cases.js" defer></script>
   <script src="js/journey.js" defer></script>
   <script src="js/ambient.js" defer></script>
+  <script src="js/signal.js" defer></script>
   <script src="js/motion.js" defer></script>
 </head>
 <body>
@@ -48,6 +52,11 @@
       </div>
       <div class="playground" id="playground">
         <div class="lab-heading"><span><i></i> INTERACTIVE LAB</span><span id="preview-count">01 / 04</span></div>
+        <div class="signal-window" aria-hidden="true">
+          <div class="signal-caption"><span>NETWORK VISUALIZER</span><strong id="signal-label">Candidate matching</strong><small><i></i> SIGNAL ACTIVE</small></div>
+          <canvas id="signal-globe"></canvas>
+          <div class="signal-index">GPC / 001</div>
+        </div>
         <div class="app-window">
           <div class="app-chrome"><div class="window-dots"><i></i><i></i><i></i></div><span id="app-address">profile-onboarder / preview</span><span>⌘</span></div>
           <div id="app-preview" class="app-preview"></div>

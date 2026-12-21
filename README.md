@@ -16,6 +16,10 @@ Run `python3 -m http.server 8000` in the repository root, then open http://local
 - `js/app.js` handles navigation, the command palette, terminal and skill filters.
 - `js/playground.js` runs the local sample workflows.
 - `js/cases.js` manages the fullscreen case study explorer.
+- `js/story-data.js` contains the four stages of each project tour.
+- `js/story.js` draws the system illustrations and controls scrolling and playback.
+- `js/signal.js` renders the interactive network above the lab.
+- `css/story.css` styles the tours, illustrations and network display.
 - `js/journey.js` controls the scroll driven journey.
 - `js/ambient.js` draws the interactive canvas network.
 - `js/motion.js` handles reveal effects, tilt, cursor and click bursts.
